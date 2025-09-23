@@ -1,7 +1,0 @@
-# MySQL Database Configuration
-# このファイルを.envにコピーして、実際の値を設定してください
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_password_here
-DB_NAME=travel_map

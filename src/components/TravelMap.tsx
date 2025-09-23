@@ -148,6 +148,12 @@ export const TravelMap: React.FC<TravelMapProps> = ({
     return defaultZoom;
   };
 
+  // 日本の範囲を定義（緯度・経度）
+  const japanBounds: [[number, number], [number, number]] = [
+    [24.0, 122.0], // 南西端（沖縄）
+    [46.0, 146.0]  // 北東端（北海道）
+  ];
+
   return (
     <MapContainer
       center={getMapCenter()}
@@ -156,6 +162,8 @@ export const TravelMap: React.FC<TravelMapProps> = ({
       zoomControl={false} // デフォルトのズームコントロールを無効化
       minZoom={5} // 日本全体が見える最小ズーム
       maxZoom={18}
+      maxBounds={japanBounds} // 日本の範囲に制限
+      maxBoundsViscosity={1.0} // 境界を超えられないようにする
     >
       <MapUpdater center={getMapCenter()} zoom={getMapZoom()} />
       
